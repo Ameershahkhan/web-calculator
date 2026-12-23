@@ -64,12 +64,6 @@ body{
     gap: 10px;
 }
 
-.buttons-container{
-    border: 2px solid black;
-    height: 100px;
-    width: 100px;
-}
-
 .calculator .text p{
     margin: 0;
     color: #F8F7FF;
@@ -78,7 +72,7 @@ body{
 }
 
 .output{
-    background-color: #ffafcc;
+    background-color: #03045e;
     border-radius: 8px;
     height: 36px;
     display: flex;
@@ -89,4 +83,48 @@ body{
     font-size: 19px;
     font-weight: 700;
     letter-spacing: 1px;
+}
+
+
+/* button container */
+
+
+.buttons-container{
+    background-color: #590d22;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.buttonRow{
+    display: flex;
+    gap: 6px;
+}
+.buttonRow > button{
+    padding: 6px 10px;
+    flex: 1;
+}
+
+.del-btn, .reset-btn{
+    background-color: #e01e37;
+    color: #F8F7FF;
+    font-size: 15px;
+}
+
+.del-btn{
+    font-size: 10px;
+}
+
+.equal{
+    background-color: #ffafcc;
+}
+
+button{
+    background-color: #add6ff;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: 600;
 }
