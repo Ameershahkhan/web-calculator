@@ -15,3 +15,26 @@ function multiply(num1, num2){
 function divide(num1, num2){
     return num1 / num2;
 }
+
+// operands
+
+let operandOne;
+let operator;
+let operandTwo;
+
+
+// perform calculations based on the operator
+
+function operate(num1, sign, num2){
+    let result;
+    if (sign === "+"){
+        result = add(num1, num2);
+    }else if(sign === "-"){
+        result = subtract(num1,num2);
+    }else if(sign === "*"){
+        result = multiply(num1, num2);
+    }else if(sign === "/"){
+        result = divide(num1, num2);
+    }
+    return result;
+}
