@@ -12,10 +12,12 @@ body{
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    align-items: center;
 }
 
 /* footer styling */
 .footer{
+    width: 100%;
     background-color: #B8B8FF;
     display: flex;
     justify-content: center;
@@ -41,7 +43,29 @@ body{
 
 /* header styling */
 .header{
-    background-color: #00b4d8;
+    width: 100%;
+    background-color: #a594f9;
     text-align: center;
     color: #e01e37;
+}
+
+
+/* calculator styling */
+
+.calculator{
+    background-color: #f0a963;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.buttons-container{
+    border: 2px solid black;
+    height: 100px;
+    width: 100px;
+}
+
+.calculator .text p{
+    margin: 0;
 }
