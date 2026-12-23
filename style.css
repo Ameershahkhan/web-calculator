@@ -13,3 +13,31 @@ body{
     flex-direction: column;
     justify-content: space-between;
 }
+
+/* footer styling */
+.footer{
+    background-color: #B8B8FF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+}
+
+/* delete the margin between the paragraph */
+.footer p{
+    margin: 0;
+    color: #1d2d44;
+}
+.name{
+    color: #e01e37;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0;
+}
+
+
+
+
