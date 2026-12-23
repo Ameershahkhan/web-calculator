@@ -39,5 +39,9 @@ body{
 }
 
 
-
-
+/* header styling */
+.header{
+    background-color: #00b4d8;
+    text-align: center;
+    color: #e01e37;
+}
