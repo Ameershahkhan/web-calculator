@@ -1,4 +1,15 @@
 body{
-    background-color: #9381FF;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
     box-sizing: border-box;
+    background-color: #9381FF;
+}
+
+/* setting the height to 100vh makes the justify-content:space-between; work */
+.container{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
