@@ -46,10 +46,17 @@ const backSpace = document.querySelector(".del-btn");
 const outputText = document.querySelector(".output-text");
 
 
+// reset button
 resetBtn.addEventListener("click", () => {
     outputText.innerText = "";
     operandOne = "";
     operandTwo = "";
     operator = "";
 });
+
+// backSpace button
+backSpace.addEventListener("click", () => {
+    let text = outputText.innerText;
+    outputText.innerText = text.slice(0, text.length -1);
+})
 
