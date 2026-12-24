@@ -54,9 +54,20 @@ resetBtn.addEventListener("click", () => {
     operator = "";
 });
 
-// backSpace button
-backSpace.addEventListener("click", () => {
+
+function backspace(){
     let text = outputText.innerText;
     outputText.innerText = text.slice(0, text.length -1);
+}
+// backSpace button
+backSpace.addEventListener("click", () => {
+    backspace();
 })
 
+document.addEventListener("keydown", (e) => {
+    let key = e.key;
+    console.log(key)
+    if (key === "Backspace"){
+        backspace();
+    }
+});
