@@ -66,8 +66,30 @@ backSpace.addEventListener("click", () => {
 
 document.addEventListener("keydown", (e) => {
     let key = e.key;
-    console.log(key)
     if (key === "Backspace"){
         backspace();
     }
+});
+
+buttons.forEach( button => {
+    button.addEventListener("click", () => {
+        let clicked = button.innerText;
+        console.log(clicked);
+        
+        const operators = ["+", "-", "x", "/"];
+        if(operators.includes(clicked)){
+            operandOne = outputText.innerText;
+            outputText.innerText = "";
+            operator = clicked ===  "x" ? "*" : clicked;
+
+        }else if(clicked === "="){
+            operandTwo = outputText.innerText;
+            outputText.innerText = "";
+            const result = operate(Number(operandOne), operator, Number(operandTwo));
+            outputText.innerText = result;
+        }else{
+            outputText.innerText += clicked;
+        }
+
+    });
 });
