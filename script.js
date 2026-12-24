@@ -44,14 +44,15 @@ const buttons = document.querySelectorAll(".button");
 const resetBtn = document.querySelector(".reset-btn");
 const backSpace = document.querySelector(".del-btn");
 const outputText = document.querySelector(".output-text");
-
-
+const decimalBtn = document.querySelector(".decimal");
+let decimalBtnClicked = false;
 // reset button
 resetBtn.addEventListener("click", () => {
     outputText.innerText = "";
     operandOne = "";
     operandTwo = "";
     operator = "";
+    decimalBtn.disabled = false;
 });
 
 
@@ -74,22 +75,30 @@ document.addEventListener("keydown", (e) => {
 buttons.forEach( button => {
     button.addEventListener("click", () => {
         let clicked = button.innerText;
-        console.log(clicked);
+
+        
         
         const operators = ["+", "-", "x", "/"];
         if(operators.includes(clicked)){
             operandOne = outputText.innerText;
             outputText.innerText = "";
             operator = clicked ===  "x" ? "*" : clicked;
+            decimalBtn.disabled = false;
 
         }else if(clicked === "="){
             operandTwo = outputText.innerText;
             outputText.innerText = "";
             const result = operate(Number(operandOne), operator, Number(operandTwo));
             outputText.innerText = result;
+            decimalBtn.disabled = false;
         }else{
             outputText.innerText += clicked;
         }
 
     });
 });
+
+decimalBtn.addEventListener("click", () => {
+    outputText.innerText += decimalBtn.innerText;
+    decimalBtn.disabled = true;
+})
