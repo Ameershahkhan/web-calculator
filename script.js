@@ -19,7 +19,7 @@ function divide(num1, num2){
 // operands
 
 let operandOne;
-let operator;
+let operator = "";
 let operandTwo;
 
 
@@ -38,3 +38,18 @@ function operate(num1, sign, num2){
     }
     return result;
 }
+
+
+const buttons = document.querySelectorAll(".button");
+const resetBtn = document.querySelector(".reset-btn");
+const backSpace = document.querySelector(".del-btn");
+const outputText = document.querySelector(".output-text");
+
+
+resetBtn.addEventListener("click", () => {
+    outputText.innerText = "";
+    operandOne = "";
+    operandTwo = "";
+    operator = "";
+});
+
