@@ -45,13 +45,13 @@ const resetBtn = document.querySelector(".reset-btn");
 const backSpace = document.querySelector(".del-btn");
 const outputText = document.querySelector(".output-text");
 const decimalBtn = document.querySelector(".decimal");
-let decimalBtnClicked = false;
+
 // reset button
 resetBtn.addEventListener("click", () => {
     outputText.innerText = "";
-    operandOne = "";
+    operandOne = 0;
     operandTwo = "";
-    operator = "";
+    operator = 0;
     decimalBtn.disabled = false;
 });
 
@@ -65,6 +65,7 @@ backSpace.addEventListener("click", () => {
     backspace();
 })
 
+// for keyboard support
 document.addEventListener("keydown", (e) => {
     let key = e.key;
     if (key === "Backspace"){
@@ -76,11 +77,15 @@ buttons.forEach( button => {
     button.addEventListener("click", () => {
         let clicked = button.innerText;
 
-        
-        
         const operators = ["+", "-", "x", "/"];
         if(operators.includes(clicked)){
-            operandOne = outputText.innerText;
+            if(operandOne){
+                operandTwo = outputText.innerText;
+                operandOne = operate(Number(operandOne), operator, Number(operandTwo));
+            }else{
+                operandOne = outputText.innerText;
+            }
+            
             outputText.innerText = "";
             operator = clicked ===  "x" ? "*" : clicked;
             decimalBtn.disabled = false;
@@ -89,7 +94,9 @@ buttons.forEach( button => {
             operandTwo = outputText.innerText;
             outputText.innerText = "";
             const result = operate(Number(operandOne), operator, Number(operandTwo));
-            outputText.innerText = result;
+            operandOne = result;
+            console.log(operandOne);
+            outputText.innerText = operandOne;
             decimalBtn.disabled = false;
         }else{
             outputText.innerText += clicked;
@@ -101,4 +108,4 @@ buttons.forEach( button => {
 decimalBtn.addEventListener("click", () => {
     outputText.innerText += decimalBtn.innerText;
     decimalBtn.disabled = true;
-})
+});
