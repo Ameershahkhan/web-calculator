@@ -13,6 +13,9 @@ function multiply(num1, num2){
 }
 
 function divide(num1, num2){
+    if(num2 === 0){
+        alert("you sneaky little MF.");
+    }
     return num1 / num2;
 }
 
@@ -44,8 +47,6 @@ const buttons = document.querySelectorAll(".button");
 const resetBtn = document.querySelector(".reset-btn");
 const backSpace = document.querySelector(".del-btn");
 const outputText = document.querySelector(".output-text");
-const decimalBtn = document.querySelector(".decimal");
-
 // reset button
 resetBtn.addEventListener("click", () => {
     outputText.innerText = "";
@@ -95,9 +96,9 @@ buttons.forEach( button => {
             outputText.innerText = "";
             const result = operate(Number(operandOne), operator, Number(operandTwo));
             operandOne = result;
-            console.log(operandOne);
             outputText.innerText = operandOne;
             decimalBtn.disabled = false;
+            resultCalculated = true;
         }else{
             outputText.innerText += clicked;
         }
