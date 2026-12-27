@@ -92,8 +92,10 @@ buttons.forEach( button => {
             }if(operandOne){
                 operandTwo = operandOne;
                 operandOne = "";
+                
             }
             operator = clicked;
+            decimalBtn.disabled = false;
             
         }else if(clicked === "="){
             if(operandOne && operator && operandTwo){
@@ -114,6 +116,7 @@ buttons.forEach( button => {
 });
 
 decimalBtn.addEventListener("click", () => {
-    outputText.innerText += decimalBtn.innerText;
+    operandOne += decimalBtn.innerText;
+    outputText.innerText = operandOne;
     decimalBtn.disabled = true;
 });
