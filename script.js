@@ -48,6 +48,7 @@ const resetBtn = document.querySelector(".reset-btn");
 const backSpace = document.querySelector(".del-btn");
 const outputText = document.querySelector(".output-text");
 const decimalBtn = document.querySelector(".decimal");
+let resultCalculated = false;
 
 
 // reset button
@@ -79,6 +80,8 @@ document.addEventListener("keydown", (e) => {
 
 buttons.forEach( button => {
     button.addEventListener("click", () => {
+
+        
         let clicked = button.innerText;
 
         const operators = ["+", "-", "*", "/"];
@@ -108,8 +111,17 @@ buttons.forEach( button => {
                 resultCalculated = true;
             }
         }else{
+            if(resultCalculated && operandOne){
+                operandOne = "";
+                operandTwo = "";
+                operator = "";
+                decimalBtn.disabled = false;
+            }
+
             operandOne += clicked;
             outputText.innerText = operandOne;
+            resultCalculated = false;
+            
         }
 
     });
