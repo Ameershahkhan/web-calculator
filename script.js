@@ -81,6 +81,12 @@ document.addEventListener("keydown", (e) => {
 buttons.forEach( button => {
     button.addEventListener("click", () => {
 
+        // Hover effect
+        HALF_SECOND = 500;
+        button.style.border = "2px solid black";
+        setTimeout(() => {
+            button.style.border = "none"
+        }, HALF_SECOND);
         
         let clicked = button.innerText;
 
