@@ -98,10 +98,11 @@ buttons.forEach( button => {
                 operandOne  = result;
                 // empty the operandTwo
                 operandTwo = "";
-            }if(operandOne){
+            }
+            // this allows the operator change mid calculation
+            if(operandOne){
                 operandTwo = operandOne;
                 operandOne = "";
-                
             }
             operator = clicked;
             decimalBtn.disabled = false;
