@@ -61,8 +61,8 @@ resetBtn.addEventListener("click", () => {
 
 
 function backspace(){
-    let text = outputText.innerText;
-    outputText.innerText = text.slice(0, text.length -1);
+    operandOne = operandOne.slice(0, operandOne.length - 1);
+    outputText.innerText = operandOne;
 }
 // backSpace button
 backSpace.addEventListener("click", () => {
