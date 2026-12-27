@@ -21,9 +21,9 @@ function divide(num1, num2){
 
 // operands
 
-let operandOne;
+let operandOne = "";
 let operator = "";
-let operandTwo;
+let operandTwo = "";
 
 
 // perform calculations based on the operator
@@ -47,12 +47,15 @@ const buttons = document.querySelectorAll(".button");
 const resetBtn = document.querySelector(".reset-btn");
 const backSpace = document.querySelector(".del-btn");
 const outputText = document.querySelector(".output-text");
+const decimalBtn = document.querySelector(".decimal");
+
+
 // reset button
 resetBtn.addEventListener("click", () => {
     outputText.innerText = "";
-    operandOne = 0;
+    operandOne = "";
     operandTwo = "";
-    operator = 0;
+    operator = "";
     decimalBtn.disabled = false;
 });
 
@@ -78,29 +81,33 @@ buttons.forEach( button => {
     button.addEventListener("click", () => {
         let clicked = button.innerText;
 
-        const operators = ["+", "-", "x", "/"];
+        const operators = ["+", "-", "*", "/"];
         if(operators.includes(clicked)){
-            if(operandOne){
-                operandTwo = outputText.innerText;
-                operandOne = operate(Number(operandOne), operator, Number(operandTwo));
-            }else{
-                operandOne = outputText.innerText;
+            if(operandTwo !== "" && operator && operandOne !== ""){
+                let result = operate(Number(operandTwo), operator, Number(operandOne));
+                // save the result in operandOne so it show on the screen
+                operandOne  = result;
+                // empty the operandTwo
+                operandTwo = "";
+            }if(operandOne){
+                operandTwo = operandOne;
+                operandOne = "";
             }
+            operator = clicked;
             
-            outputText.innerText = "";
-            operator = clicked ===  "x" ? "*" : clicked;
-            decimalBtn.disabled = false;
-
         }else if(clicked === "="){
-            operandTwo = outputText.innerText;
-            outputText.innerText = "";
-            const result = operate(Number(operandOne), operator, Number(operandTwo));
-            operandOne = result;
-            outputText.innerText = operandOne;
-            decimalBtn.disabled = false;
-            resultCalculated = true;
+            if(operandOne && operator && operandTwo){
+                outputText.innerText = "";
+                const result = operate(Number(operandTwo), operator, Number(operandOne));
+                operandOne = result;
+                operandTwo = "";
+                outputText.innerText = operandOne;
+                decimalBtn.disabled = false;
+                resultCalculated = true;
+            }
         }else{
-            outputText.innerText += clicked;
+            operandOne += clicked;
+            outputText.innerText = operandOne;
         }
 
     });
