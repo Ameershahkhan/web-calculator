@@ -82,7 +82,7 @@ buttons.forEach( button => {
     button.addEventListener("click", () => {
 
         // Hover effect
-        ONE_FIFTY_MILI_SECOND = 250;
+        ONE_FIFTY_MILI_SECOND = 150;
         button.style.border = "2px solid black";
         setTimeout(() => {
             button.style.border = "none"
