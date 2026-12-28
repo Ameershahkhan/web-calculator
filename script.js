@@ -86,7 +86,7 @@ buttons.forEach( button => {
         button.style.border = "2px solid black";
         setTimeout(() => {
             button.style.border = "none"
-        }, ONE_FIFTY_MILI_SECOND_SECOND);
+        }, ONE_FIFTY_MILI_SECOND);
         
         let clicked = button.innerText;
 
